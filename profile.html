@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - AI Tutor</title>
+    <link rel="stylesheet" href="dashboard-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>AI Tutor</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="subjects.html" class="nav-item">
+                    <i class="fas fa-book-open"></i>
+                    <span>Subjects</span>
+                </a>
+                <a href="history.html" class="nav-item">
+                    <i class="fas fa-history"></i>
+                    <span>History</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-bookmark"></i>
+                    <span>Saved</span>
+                </a>
+                <a href="profile.html" class="nav-item active">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="nav-item logout" onclick="showLogoutModal()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="page-header">
+                <h1>My Profile</h1>
+            </header>
+
+            <div class="profile-layout">
+                <!-- Profile Info Card -->
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <img src="https://via.placeholder.com/120/4f46e5/ffffff?text=A" alt="Profile Picture" id="profilePic">
+                        <button class="edit-avatar">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    <div class="profile-info">
+                        <h2>Alex Johnson</h2>
+                        <p class="grade">Grade 10 • Lincoln High School</p>
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <span class="stat-number">1,250</span>
+                                <span class="stat-label">Points</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">47</span>
+                                <span class="stat-label">Questions Asked</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">12</span>
+                                <span class="stat-label">Days Streak</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Badges & Achievements -->
+                <div class="achievements-card">
+                    <h3>Badges & Achievements</h3>
+                    <div class="badges-grid">
+                        <div class="badge earned">
+                            <i class="fas fa-medal"></i>
+                            <span>Math Master</span>
+                        </div>
+                        <div class="badge earned">
+                            <i class="fas fa-trophy"></i>
+                            <span>Quick Learner</span>
+                        </div>
+                        <div class="badge earned">
+                            <i class="fas fa-fire"></i>
+                            <span>Streak Master</span>
+                        </div>
+                        <div class="badge">
+                            <i class="fas fa-star"></i>
+                            <span>Science Expert</span>
+                        </div>
+                        <div class="badge">
+                            <i class="fas fa-code"></i>
+                            <span>Code Ninja</span>
+                        </div>
+                        <div class="badge">
+                            <i class="fas fa-book"></i>
+                            <span>Literature Lover</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Saved Answers -->
+                <div class="saved-answers-card">
+                    <h3>Saved Answers</h3>
+                    <div class="saved-list">
+                        <div class="saved-item">
+                            <div class="saved-content">
+                                <h4>What is the quadratic formula?</h4>
+                                <span class="subject math">Math</span>
+                            </div>
+                            <span class="saved-date">2 hours ago</span>
+                        </div>
+                        <div class="saved-item">
+                            <div class="saved-content">
+                                <h4>What are Shakespeare's main themes?</h4>
+                                <span class="subject english">English</span>
+                            </div>
+                            <span class="saved-date">3 days ago</span>
+                        </div>
+                        <div class="saved-item">
+                            <div class="saved-content">
+                                <h4>Explain Newton's laws of motion</h4>
+                                <span class="subject science">Science</span>
+                            </div>
+                            <span class="saved-date">1 week ago</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings -->
+                <div class="settings-card">
+                    <h3>Settings</h3>
+                    <div class="settings-list">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <i class="fas fa-lock"></i>
+                                <span>Change Password</span>
+                            </div>
+                            <button class="setting-btn">Change</button>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <i class="fas fa-bell"></i>
+                                <span>Notifications</span>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <i class="fas fa-moon"></i>
+                                <span>Dark Mode</span>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" id="darkModeToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <i class="fas fa-volume-up"></i>
+                                <span>Sound Effects</span>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Dark mode toggle
+        document.getElementById('darkModeToggle').addEventListener('change', function() {
+            document.body.classList.toggle('dark-mode');
+        });
+
+        // Profile picture upload simulation
+        document.querySelector('.edit-avatar').addEventListener('click', function() {
+            alert('Profile picture upload feature coming soon!');
+        });
+    </script>
+</body>
+</html>

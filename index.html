@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tutor - Learn Smart</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>AI Tutor</span>
+            </div>
+            <div class="header-right">
+                <div class="points-badge">
+                    <i class="fas fa-star"></i>
+                    <span id="points">1,250</span>
+                </div>
+                <div class="badges">
+                    <i class="fas fa-medal" title="Math Master"></i>
+                    <i class="fas fa-trophy" title="Quick Learner"></i>
+                </div>
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </div>
+                <div class="profile">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h3>Subjects</h3>
+            <div class="subject-categories">
+                <div class="category active" data-subject="math">
+                    <i class="fas fa-calculator"></i>
+                    <span>Math</span>
+                </div>
+                <div class="category" data-subject="science">
+                    <i class="fas fa-flask"></i>
+                    <span>Science</span>
+                </div>
+                <div class="category" data-subject="english">
+                    <i class="fas fa-book"></i>
+                    <span>English</span>
+                </div>
+                <div class="category" data-subject="coding">
+                    <i class="fas fa-code"></i>
+                    <span>Coding</span>
+                </div>
+                <div class="category" data-subject="general">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>General Knowledge</span>
+                </div>
+            </div>
+
+            <div class="history-panel">
+                <h3>Recent Questions</h3>
+                <div class="history-list">
+                    <div class="history-item">
+                        <span>What is photosynthesis?</span>
+                        <small>2 hours ago</small>
+                    </div>
+                    <div class="history-item">
+                        <span>Solve: 2x + 5 = 15</span>
+                        <small>Yesterday</small>
+                    </div>
+                    <div class="history-item">
+                        <span>Explain Python loops</span>
+                        <small>2 days ago</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Question Input -->
+            <div class="question-input-container">
+                <div class="input-card">
+                    <h2>Ask Your Question</h2>
+                    <div class="input-group">
+                        <textarea id="questionInput" placeholder="Type your question here..." rows="3"></textarea>
+                        <div class="input-actions">
+                            <button class="mic-btn" id="micBtn">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button class="submit-btn" id="submitBtn">
+                                <i class="fas fa-paper-plane"></i>
+                                Ask
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="chat-container" id="chatContainer">
+                <!-- Sample conversation -->
+                <div class="message user-message">
+                    <div class="message-content">
+                        <p>What is the quadratic formula?</p>
+                        <span class="timestamp">2:30 PM</span>
+                    </div>
+                </div>
+                
+                <div class="message ai-message">
+                    <div class="message-content">
+                        <p>The quadratic formula is: <strong>x = (-b ± √(b² - 4ac)) / 2a</strong></p>
+                        <p>It's used to solve quadratic equations of the form ax² + bx + c = 0.</p>
+                        <span class="timestamp">2:31 PM</span>
+                        <div class="message-actions">
+                            <button class="action-btn">
+                                <i class="fas fa-list-ol"></i>
+                                Explain Step by Step
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-lightbulb"></i>
+                                Give an Example
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-compress-alt"></i>
+                                Simplify
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="dashboard.html" class="footer-link active">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="subjects.html" class="footer-link">
+                <i class="fas fa-book-open"></i>
+                <span>Subjects</span>
+            </a>
+            <a href="#" class="footer-link">
+                <i class="fas fa-bookmark"></i>
+                <span>Saved</span>
+            </a>
+            <a href="profile.html" class="footer-link">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+            <a href="#" class="footer-link">
+                <i class="fas fa-question-circle"></i>
+                <span>Help</span>
+            </a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

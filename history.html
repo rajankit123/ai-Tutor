@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - AI Tutor</title>
+    <link rel="stylesheet" href="dashboard-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>AI Tutor</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="subjects.html" class="nav-item">
+                    <i class="fas fa-book-open"></i>
+                    <span>Subjects</span>
+                </a>
+                <a href="history.html" class="nav-item active">
+                    <i class="fas fa-history"></i>
+                    <span>History</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-bookmark"></i>
+                    <span>Saved</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="nav-item logout" onclick="showLogoutModal()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Question History</h1>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search your questions..." id="searchInput">
+                </div>
+            </header>
+
+            <div class="history-layout">
+                <!-- Questions List -->
+                <div class="questions-list">
+                    <div class="question-item active" onclick="showAnswer(1)">
+                        <div class="question-content">
+                            <h4>What is the quadratic formula?</h4>
+                            <div class="question-meta">
+                                <span class="subject math">Math</span>
+                                <span class="date">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="question-actions">
+                            <button class="star-btn starred" onclick="toggleStar(1)">
+                                <i class="fas fa-star"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="question-item" onclick="showAnswer(2)">
+                        <div class="question-content">
+                            <h4>Explain photosynthesis process</h4>
+                            <div class="question-meta">
+                                <span class="subject science">Science</span>
+                                <span class="date">Yesterday</span>
+                            </div>
+                        </div>
+                        <div class="question-actions">
+                            <button class="star-btn" onclick="toggleStar(2)">
+                                <i class="far fa-star"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="question-item" onclick="showAnswer(3)">
+                        <div class="question-content">
+                            <h4>How do Python loops work?</h4>
+                            <div class="question-meta">
+                                <span class="subject coding">Coding</span>
+                                <span class="date">2 days ago</span>
+                            </div>
+                        </div>
+                        <div class="question-actions">
+                            <button class="star-btn" onclick="toggleStar(3)">
+                                <i class="far fa-star"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="question-item" onclick="showAnswer(4)">
+                        <div class="question-content">
+                            <h4>What are Shakespeare's main themes?</h4>
+                            <div class="question-meta">
+                                <span class="subject english">English</span>
+                                <span class="date">3 days ago</span>
+                            </div>
+                        </div>
+                        <div class="question-actions">
+                            <button class="star-btn starred" onclick="toggleStar(4)">
+                                <i class="fas fa-star"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Answer Panel -->
+                <div class="answer-panel">
+                    <div class="answer-content" id="answerContent">
+                        <div class="question-header">
+                            <h3>What is the quadratic formula?</h3>
+                            <span class="subject-tag math">Math</span>
+                        </div>
+                        <div class="answer-text">
+                            <p>The quadratic formula is: <strong>x = (-b ± √(b² - 4ac)) / 2a</strong></p>
+                            <p>It's used to solve quadratic equations of the form ax² + bx + c = 0, where:</p>
+                            <ul>
+                                <li>a, b, and c are coefficients</li>
+                                <li>x represents the variable</li>
+                                <li>The ± symbol means there are usually two solutions</li>
+                            </ul>
+                        </div>
+                        <div class="answer-actions">
+                            <button class="action-btn">
+                                <i class="fas fa-list-ol"></i>
+                                Explain Step by Step
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-lightbulb"></i>
+                                Give Example
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-compress-alt"></i>
+                                Simplify
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function showAnswer(id) {
+            // Remove active class from all items
+            document.querySelectorAll('.question-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Add active class to clicked item
+            event.currentTarget.classList.add('active');
+            
+            // Update answer content based on ID
+            const answers = {
+                1: {
+                    question: "What is the quadratic formula?",
+                    subject: "Math",
+                    answer: `<p>The quadratic formula is: <strong>x = (-b ± √(b² - 4ac)) / 2a</strong></p>
+                            <p>It's used to solve quadratic equations of the form ax² + bx + c = 0, where:</p>
+                            <ul>
+                                <li>a, b, and c are coefficients</li>
+                                <li>x represents the variable</li>
+                                <li>The ± symbol means there are usually two solutions</li>
+                            </ul>`
+                },
+                2: {
+                    question: "Explain photosynthesis process",
+                    subject: "Science",
+                    answer: `<p>Photosynthesis is the process by which plants convert sunlight into energy.</p>
+                            <p>The basic equation is: <strong>6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂</strong></p>
+                            <p>This process occurs in two main stages:</p>
+                            <ul>
+                                <li>Light reactions (in thylakoids)</li>
+                                <li>Calvin cycle (in stroma)</li>
+                            </ul>`
+                }
+            };
+            
+            const answerData = answers[id] || answers[1];
+            document.getElementById('answerContent').innerHTML = `
+                <div class="question-header">
+                    <h3>${answerData.question}</h3>
+                    <span class="subject-tag ${answerData.subject.toLowerCase()}">${answerData.subject}</span>
+                </div>
+                <div class="answer-text">
+                    ${answerData.answer}
+                </div>
+                <div class="answer-actions">
+                    <button class="action-btn">
+                        <i class="fas fa-list-ol"></i>
+                        Explain Step by Step
+                    </button>
+                    <button class="action-btn">
+                        <i class="fas fa-lightbulb"></i>
+                        Give Example
+                    </button>
+                    <button class="action-btn">
+                        <i class="fas fa-compress-alt"></i>
+                        Simplify
+                    </button>
+                </div>
+            `;
+        }
+
+        function toggleStar(id) {
+            const starBtn = event.currentTarget;
+            const icon = starBtn.querySelector('i');
+            
+            if (starBtn.classList.contains('starred')) {
+                starBtn.classList.remove('starred');
+                icon.className = 'far fa-star';
+            } else {
+                starBtn.classList.add('starred');
+                icon.className = 'fas fa-star';
+            }
+            
+            event.stopPropagation();
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const questions = document.querySelectorAll('.question-item');
+            
+            questions.forEach(question => {
+                const text = question.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    question.style.display = 'flex';
+                } else {
+                    question.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

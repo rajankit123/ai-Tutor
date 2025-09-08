@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subjects - AI Tutor</title>
+    <link rel="stylesheet" href="dashboard-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>AI Tutor</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="subjects.html" class="nav-item active">
+                    <i class="fas fa-book-open"></i>
+                    <span>Subjects</span>
+                </a>
+                <a href="history.html" class="nav-item">
+                    <i class="fas fa-history"></i>
+                    <span>History</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-bookmark"></i>
+                    <span>Saved</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="nav-item logout" onclick="showLogoutModal()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Choose Your Subject</h1>
+                <p>Select a subject to start learning with AI assistance</p>
+            </header>
+
+            <div class="subjects-grid">
+                <div class="subject-card math">
+                    <div class="subject-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Math</h3>
+                    <p>Algebra, Geometry, Calculus</p>
+                    <button class="ask-btn" onclick="startSubject('math')">Ask a Question</button>
+                </div>
+
+                <div class="subject-card science">
+                    <div class="subject-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Science</h3>
+                    <p>Physics, Chemistry, Biology</p>
+                    <button class="ask-btn" onclick="startSubject('science')">Ask a Question</button>
+                </div>
+
+                <div class="subject-card english">
+                    <div class="subject-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>English</h3>
+                    <p>Grammar, Literature, Writing</p>
+                    <button class="ask-btn" onclick="startSubject('english')">Ask a Question</button>
+                </div>
+
+                <div class="subject-card coding">
+                    <div class="subject-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Coding</h3>
+                    <p>Python, JavaScript, HTML/CSS</p>
+                    <button class="ask-btn" onclick="startSubject('coding')">Ask a Question</button>
+                </div>
+
+                <div class="subject-card general">
+                    <div class="subject-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>General Knowledge</h3>
+                    <p>History, Geography, Current Events</p>
+                    <button class="ask-btn" onclick="startSubject('general')">Ask a Question</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function startSubject(subject) {
+            localStorage.setItem('selectedSubject', subject);
+            window.location.href = 'dashboard.html';
+        }
+
+        function showLogoutModal() {
+            // Add logout modal functionality
+        }
+    </script>
+</body>
+</html>
